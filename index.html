@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimpleX</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="screen">
+      <div class="auth-container">
+        <h1 class="logo">𝕏</h1>
+        <div id="auth-tabs">
+          <button class="tab-btn active" onclick="switchTab('login')">ログイン</button>
+          <button class="tab-btn" onclick="switchTab('signup')">新規登録</button>
+        </div>
+
+        <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+          <input type="email" id="login-email" placeholder="メールアドレス" required>
+          <input type="password" id="login-password" placeholder="パスワード" required>
+          <button type="submit" class="btn-primary">ログイン</button>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden" onsubmit="handleSignup(event)">
+          <input type="email" id="signup-email" placeholder="メールアドレス" required>
+          <input type="password" id="signup-password" placeholder="パスワード（6文字以上）" required minlength="6">
+          <button type="submit" class="btn-primary">アカウント作成</button>
+        </form>
+
+        <p id="auth-error" class="error-msg hidden"></p>
+      </div>
+    </div>
+
+    <!-- Main Screen -->
+    <div id="main-screen" class="screen hidden">
+      <header>
+        <span class="logo-sm">𝕏</span>
+        <span id="user-email-display"></span>
+        <button onclick="handleLogout()" class="btn-logout">ログアウト</button>
+      </header>
+
+      <main>
+        <div class="compose-box">
+          <textarea id="tweet-input" placeholder="いまどうしてる？" maxlength="280"></textarea>
+          <div class="compose-footer">
+            <span id="char-count">280</span>
+            <button onclick="handlePost()" class="btn-primary">投稿</button>
+          </div>
+        </div>
+
+        <div id="feed"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
